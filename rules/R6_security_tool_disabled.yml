@@ -1,0 +1,28 @@
+# R6: Security tool disabled
+id: "R6_security_tool_disabled"
+title: "Security Service Disabled"
+description: "Critical security service has been stopped or disabled"
+severity: "high"
+
+conditions:
+  event_action: ["security_service_stopped", "service_stop"]
+
+# Additional filter for security-related services in the raw metadata
+# The normalizer should catch common security services
+
+# No threshold - each security service stop triggers an alert
+threshold: {}
+
+window: "1m"
+
+remediation: |
+  1. Immediately attempt to re-enable the disabled security service
+  2. Isolate the affected host from the network until investigation is complete
+  3. Perform comprehensive malware scan using offline/external tools
+  4. Investigate the root cause of the service being disabled
+  5. Check system event logs for unauthorized changes or tampering
+  6. Review user accounts and permissions that could disable security services
+  7. Verify integrity of security software installation and configuration
+  8. Look for signs of advanced persistent threats (APTs) or rootkits
+  9. Consider rebuilding the system if compromise is suspected
+  10. Update security policies to prevent unauthorized service modifications

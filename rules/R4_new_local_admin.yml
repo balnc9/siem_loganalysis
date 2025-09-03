@@ -1,0 +1,25 @@
+# R4: New local administrator added (Windows)
+id: "R4_new_local_admin"
+title: "Unauthorized Local Administrator Added"
+description: "A user has been added to the local Administrators group"
+severity: "high"
+
+conditions:
+  event_action: "group_member_add"
+  os: "windows"
+
+# No threshold - each admin addition triggers an alert
+threshold: {}
+
+window: "1m"
+
+remediation: |
+  1. Immediately validate the change against authorized change tickets or requests
+  2. If unauthorized, remove the user from the Administrators group immediately
+  3. Review the complete audit trail to identify who made the change
+  4. Check for any activities performed by the newly added admin account
+  5. Verify the legitimacy of the account that made the change
+  6. Review other group membership changes in the same time period
+  7. Enforce approval workflow for future administrative group changes
+  8. Monitor the affected host for signs of malicious activity or lateral movement
+  9. Consider resetting passwords for all administrative accounts as a precaution

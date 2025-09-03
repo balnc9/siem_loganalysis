@@ -1,0 +1,27 @@
+# R3: Suspicious process execution (Windows)
+id: "R3_suspicious_process"
+title: "Suspicious Process Execution"
+description: "High-risk Windows processes with suspicious command line parameters detected"
+severity: "high"
+
+conditions:
+  event_action: "process_start"
+  os: "windows"
+  process_name: ["rundll32.exe", "powershell.exe", "wscript.exe", "cscript.exe", "mshta.exe", "regsvr32.exe"]
+  command_line:
+    regex: ".*(base64|encoded|downloadstring|invoke|exec|shell|bypass|hidden|windowstyle|encodedcommand).*"
+
+# No threshold - each suspicious process triggers an alert
+threshold: {}
+
+window: "1m"
+
+remediation: |
+  1. Immediately capture and analyze the full command line from the alert metadata
+  2. Isolate the affected host from the network to prevent lateral movement
+  3. Perform comprehensive malware scan on the isolated host
+  4. Check for persistence mechanisms (scheduled tasks, registry entries, startup folders)
+  5. Review process tree and parent processes for additional indicators
+  6. Search for additional instances of similar command patterns across the environment
+  7. Preserve memory dump and disk images for forensic analysis if needed
+  8. Update endpoint detection rules to catch similar patterns in the future

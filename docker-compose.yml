@@ -1,0 +1,63 @@
+# Docker Compose configuration for SIEM Tool
+version: '3.8'
+
+services:
+  siem-tool:
+    build: .
+    container_name: siem-log-analyzer
+    ports:
+      - "5000:5000"
+    volumes:
+      - siem_data:/app/data
+      - siem_reports:/app/reports
+      - siem_logs:/app/logs
+      - ./input:/app/input:ro
+      - ./rules:/app/rules:ro
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: >
+      sh -c "
+        echo 'Initializing SIEM database...' &&
+        python -m siem_tool init &&
+        echo 'Starting SIEM dashboard...' &&
+        python -m siem_tool dashboard
+      "
+
+  # Optional: Analysis service that runs periodically
+  siem-analyzer:
+    build: .
+    container_name: siem-analyzer
+    depends_on:
+      - siem-tool
+    volumes:
+      - siem_data:/app/data
+      - siem_reports:/app/reports  
+      - siem_logs:/app/logs
+      - ./input:/app/input:ro
+      - ./rules:/app/rules:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: "no"  # Run once
+    command: >
+      sh -c "
+        echo 'Waiting for main service to initialize...' &&
+        sleep 30 &&
+        echo 'Running log analysis...' &&
+        python -m siem_tool analyze &&
+        python -m siem_tool report &&
+        echo 'Analysis complete - check reports/ directory'
+      "
+
+volumes:
+  siem_data:
+    driver: local
+  siem_reports:
+    driver: local  
+  siem_logs:
+    driver: local
+
+networks:
+  default:
+    name: siem-network

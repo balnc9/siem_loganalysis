@@ -1,0 +1,26 @@
+# R5: Repeated failed logins from multiple hosts (lateral movement)
+id: "R5_lateral_movement"
+title: "Potential Lateral Movement Detected"
+description: "Same user account failing authentication on multiple distinct hosts within a short time window"
+severity: "medium"
+
+conditions:
+  event_action: "logon_failed"
+  status: "failure"
+
+threshold:
+  count: 3
+  group_by: ["user"]
+
+window: "30m"
+
+remediation: |
+  1. Force immediate password reset for the affected user account
+  2. Audit all recent successful and failed logons for this user account
+  3. Check for any shared credentials or service accounts being misused
+  4. Review network segmentation to limit potential lateral movement paths
+  5. Validate user's legitimate business need for access to multiple systems
+  6. Monitor for successful logins from the same user across different hosts
+  7. Check for password spraying or credential stuffing attacks
+  8. Consider temporarily disabling the account pending investigation
+  9. Review privileged access management (PAM) solution logs if applicable

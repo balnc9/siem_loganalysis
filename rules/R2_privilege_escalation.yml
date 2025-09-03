@@ -1,0 +1,25 @@
+# R2: Privilege escalation (Linux)
+id: "R2_privilege_escalation"
+title: "Suspicious Privilege Escalation"
+description: "Successful sudo/su command execution by user with recent failed attempts or first-time usage"
+severity: "high"
+
+conditions:
+  event_action: ["privilege_escalation", "privilege_escalation_failed"]
+  os: "linux"
+
+threshold:
+  count: 5
+  group_by: ["host", "user"]
+
+window: "15m"
+
+remediation: |
+  1. Review user's group memberships and privileges immediately
+  2. Rotate credentials for the affected user account
+  3. Inspect executed commands in the metadata for malicious activity
+  4. Check sudo logs for unauthorized privilege escalation attempts
+  5. Review user's recent activities and login patterns
+  6. Validate if the privilege escalation was authorized by checking change tickets
+  7. Consider temporarily disabling sudo access for the user pending investigation
+  8. Monitor for lateral movement or persistence mechanisms

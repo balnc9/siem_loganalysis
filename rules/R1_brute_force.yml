@@ -1,0 +1,24 @@
+# R1: Brute-force attack on a single user
+id: "R1_brute_force"
+title: "Brute Force Attack Detected"
+description: "Multiple failed login attempts detected for the same user and host within a short time window"
+severity: "high"
+
+conditions:
+  event_action: "logon_failed"
+  status: "failure"
+
+threshold:
+  count: 10
+  group_by: ["host", "user"]
+
+window: "10m"
+
+remediation: |
+  1. Lock the affected user account immediately
+  2. Enforce multi-factor authentication (MFA) for the account
+  3. Review and analyze source IP addresses for patterns
+  4. Force password reset for the affected user
+  5. Check for any successful logins from the same source IPs
+  6. Review firewall rules to block suspicious IP ranges if necessary
+  7. Monitor for additional attempts from the same source

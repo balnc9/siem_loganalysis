@@ -1,0 +1,23 @@
+# SIEM Log Analysis Tool Configuration
+database:
+  path: "data/siem.db"
+
+inputs:
+  windows: "input/windows/"
+  linux: "input/linux/"
+
+outputs:
+  reports: "reports/"
+  alerts: "reports/alerts/"
+
+rules:
+  directory: "rules/"
+
+dashboard:
+  host: "127.0.0.1"
+  port: 5000
+  debug: false
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
